@@ -1,9 +1,8 @@
 import type { Option } from '../lib/options'
-import type { Section } from '../lib/sections'
 
 export type Availability = 'available' | 'out_of_stock' | 'on_request' | 'discontinued'
 
-export interface Category { id: number; name: string; slug: string; description: string; section: Section; product_count: number; cover_image: string | null }
+export interface Category { id: number; parent_id: number | null; name: string; slug: string; description: string; sort_order: number; product_count: number; cover_image: string | null }
 export interface ProductImage { id: number; url: string; alt: string; is_main: boolean }
 interface Spec { name: string; value: string }
 /** A filter the website offers for a category or division. */
@@ -18,7 +17,7 @@ export interface Product {
   is_featured: boolean; is_new: boolean; main_image: string | null
 }
 export interface ProductDetail extends Product {
-  description: string; attributes: ProductAttribute[]; specs: Spec[]; images: ProductImage[]; category_slug: string
+  description: string; attributes: ProductAttribute[]; specs: Spec[]; images: ProductImage[]; category_slug: string; category_path: { name: string; slug: string }[]
 }
 export interface ProductPage { items: Product[]; total: number; page: number; page_size: number; pages: number }
 

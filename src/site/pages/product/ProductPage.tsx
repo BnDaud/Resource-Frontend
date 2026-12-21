@@ -27,7 +27,7 @@ function Details({ p }: { p: ProductDetail }) {
   })
   return (
     <Container className="py-8">
-      <nav aria-label="Breadcrumb" className="mb-5 text-sm text-mute"><Link to="/" className="hover:underline">Home</Link> / <Link to="/products" className="hover:underline">Products</Link> / <Link to={`/products?category=${p.category_slug}`} className="hover:underline">{p.category_name}</Link> / <span className="text-ink">{p.name}</span></nav>
+      <nav aria-label="Breadcrumb" className="mb-5 text-sm text-mute"><Link to="/" className="hover:underline">Home</Link> / <Link to="/products" className="hover:underline">Products</Link> / {p.category_path.map((c) => <span key={c.slug}><Link to={`/products?category=${c.slug}`} className="hover:underline">{c.name}</Link> / </span>)}<span className="text-ink">{p.name}</span></nav>
       <div className="grid items-start gap-8 lg:grid-cols-2"><Gallery images={p.images} name={p.name} /><BuyPanel product={p} /></div>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-2">

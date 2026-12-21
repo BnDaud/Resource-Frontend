@@ -20,7 +20,8 @@ export function PricingPanel() {
   const mode = watch('price_mode')
   return (
     <section className="card">
-      <h2 className="mb-3 text-sm font-bold">Pricing</h2>
+      <h2 className="mb-1 text-sm font-bold">Pricing</h2>
+      <p className="mb-3 text-xs text-mute">Type the price yourself, or choose "Request price" so customers ask you for it.</p>
       <div className="mb-3 grid grid-cols-2 gap-1 rounded-full bg-ice p-1">
         {([['request', 'Request price'], ['public', 'Show price']] as const).map(([v, l]) => (
           <label key={v} className={`flex min-h-[2.25rem] cursor-pointer items-center justify-center rounded-full text-xs font-bold ${mode === v ? 'bg-navy text-white' : ''}`}>

@@ -1,5 +1,4 @@
 import type { Option } from '../lib/options'
-import type { Section } from '../lib/sections'
 
 export type Role = 'admin' | 'editor'
 export type Availability = 'available' | 'out_of_stock' | 'on_request' | 'discontinued'
@@ -8,11 +7,11 @@ export type QuoteStatus = 'new' | 'under_review' | 'quoted' | 'accepted' | 'reje
 export type EnquiryStatus = 'new' | 'read' | 'replied' | 'archived'
 
 export interface Staff { id: number; email: string; name: string; role: Role; is_active: boolean }
-export interface Category { id: number; name: string; slug: string; description: string; sort_order: number; section: Section }
+export interface Category { id: number; parent_id: number | null; name: string; slug: string; description: string; sort_order: number; product_count: number; cover_image: string | null }
 export interface ProductImage { id: number; url: string; alt: string; is_main: boolean; sort_order: number }
 interface Spec { name: string; value: string }
 export interface Product {
-  id: string; name: string; slug: string; sku: string; category_id: number; category_name: string; category_slug: string
+  id: string; name: string; slug: string; sku: string; category_id: number; category_name: string; category_slug: string; category_path: { name: string; slug: string }[]
   brand: string; short_description: string; description: string; option_ids: number[]; specs: Spec[]
   availability: Availability; price_mode: PriceMode; public_price: string | null
   wholesale_note: string; stock_qty: number | null; is_featured: boolean; is_new: boolean; is_archived: boolean
@@ -36,5 +35,5 @@ export interface Dashboard {
 export interface OptionDef { id?: number; label: string; code?: string | null; color: string | null; image_url?: string | null }
 /** An attribute as staff edit it (finish, colour, size, ...). New ones have no id yet. */
 export interface AttributeDef { id?: number; name: string; filterable: boolean; customer_picks: boolean; options: OptionDef[] }
-/** What a category can offer on its products: its division's attributes plus its own. */
+/** What a category can offer on its products: its own attributes plus those of the categories above it. */
 export interface CategoryAttribute { id: number; name: string; filterable: boolean; customer_picks: boolean; options: Option[] }

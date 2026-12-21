@@ -3,7 +3,7 @@ import { Swatch } from '../../../components/Swatch'
 import { MANY, optionName } from '../../../lib/options'
 import type { Attribute } from '../../types'
 
-/** Filter chips for finish, colour, size and so on: one choice per row (choosing another replaces it, choosing it again clears it), and every row that has a choice applies. */
+/** The advanced filters (colour, material and so on): one choice per row (choosing another replaces it, choosing it again clears it), and every row that has a choice applies. */
 export function AttributeFilters({ groups, selected, onChange }: { groups: Attribute[]; selected: number[]; onChange: (ids: number[]) => void }) {
   if (groups.length === 0) return null
   const choose = (g: Attribute, id: number) => {

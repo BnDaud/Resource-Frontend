@@ -8,7 +8,7 @@ import { MANY, optionName } from '../../../lib/options'
 import { useFetch } from '../../../lib/useFetch'
 import type { ProductFormValues } from './schema'
 
-/** The choices this product has (finish, colour, size, ...), taken from what its category offers. */
+/** The choices this product has (colour, material, ...), taken from what its category offers. */
 export function OptionsSection() {
   const { control, watch, setValue, getValues } = useFormContext<ProductFormValues>()
   const categoryId = watch('category_id')
@@ -27,11 +27,11 @@ export function OptionsSection() {
 
   return (
     <section className="card">
-      <h2 className="mb-1 text-base font-bold">Finish, colour, size and other choices</h2>
+      <h2 className="mb-1 text-base font-bold">Colour and other choices</h2>
       <p className="mb-4 text-sm text-mute">Tick what this product comes in. Customers can filter by these, and choose between them when they ask for a quote. The list comes from the category; change it on the Categories page.</p>
       {!categoryId ? <p className="text-sm text-mute">Choose a category first.</p>
         : loading && !data ? <p className="text-sm text-mute">Loading…</p>
-        : data && data.length === 0 ? <p className="text-sm text-mute">This category has no choices yet. Add them on the Categories page (Filters and options).</p> : (
+        : data && data.length === 0 ? <p className="text-sm text-mute">This category has no choices yet. Add them on the Categories page (Filters).</p> : (
           <Controller control={control} name="option_ids" render={({ field }) => (
             <div className="space-y-4">
               {data?.map((a) => (

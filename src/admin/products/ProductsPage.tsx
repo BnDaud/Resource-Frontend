@@ -5,6 +5,7 @@ import { api } from '../../api/client'
 import type { Category, Page, Product } from '../../api/types'
 import { EmptyState, ErrorNote, PageHeader, Pagination, Spinner, useToast } from '../../components/ui'
 import { AVAILABILITY, options } from '../../lib/status'
+import { buildTree, flatten, pathLabel } from '../../lib/categoryTree'
 import { useDebounced } from '../../lib/useDebounced'
 import { useFetch } from '../../lib/useFetch'
 import ProductList from './ProductList'
@@ -43,7 +44,7 @@ export default function ProductsPage() {
           <input className="input pl-10" placeholder="Search name or SKU" value={q} onChange={(e) => reset(() => setQ(e.target.value))} />
         </label>
         <select aria-label="Category" className="input" value={category} onChange={(e) => reset(() => setCategory(e.target.value))}>
-          <option value="">All categories</option>{cats.data?.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          <option value="">All categories</option>{cats.data && flatten(buildTree(cats.data)).map((c) => <option key={c.id} value={c.id}>{pathLabel(cats.data!, c.id)}</option>)}
         </select>
         <select aria-label="Availability" className="input" value={availability} onChange={(e) => reset(() => setAvailability(e.target.value))}>
           <option value="">Any availability</option>{options(AVAILABILITY).map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}

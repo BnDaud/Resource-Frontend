@@ -10,7 +10,7 @@ beforeEach(() => window.localStorage.clear())
 test('the homepage shows the headline and calls to action, and has a staff login link at the bottom', async () => {
   api(siteHandler())
   mount('/')
-  expect(await screen.findByRole('heading', { level: 1, name: /Quality Boards & Accessories/ })).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { level: 1, name: /from boards to doors/ })).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Explore Products' })).toHaveAttribute('href', '/products')
   expect(screen.getByRole('link', { name: 'Staff login' })).toHaveAttribute('href', '/admin')
   expect(screen.getAllByRole('link', { name: 'Request a Quote' })[0]).toHaveAttribute('href', '/quote')
@@ -53,14 +53,24 @@ test('the public website never calls the admin API or the session check', async 
   expect(calls.some((c) => c.url.includes('/admin/'))).toBe(false)
 })
 
-test('the Categories menu groups categories under Boards and Accessories, and each link keeps its division', async () => {
+test('the Categories menu lists the main categories with their subcategories, linking by category', async () => {
   api(siteHandler())
   mount('/')
   const button = await screen.findByRole('button', { name: /categories/i })
   await userEvent.click(button)
   const menu = within(button.parentElement!)
-  expect(menu.getByRole('link', { name: 'Boards' })).toHaveAttribute('href', '/products?section=boards')
-  expect(menu.getByRole('link', { name: 'Accessories' })).toHaveAttribute('href', '/products?section=accessories')
-  expect(menu.getByRole('link', { name: /^HDF/ })).toHaveAttribute('href', '/products?section=boards&category=hdf')
-  expect(menu.getByRole('link', { name: /^Edges Tape/ })).toHaveAttribute('href', '/products?section=accessories&category=edges-tape')
+  expect(menu.getByRole('link', { name: /^Boards/ })).toHaveAttribute('href', '/products?category=boards')
+  expect(menu.getByRole('link', { name: /^HDF/ })).toHaveAttribute('href', '/products?category=hdf')
+  expect(menu.getByRole('link', { name: /^Edges Tape/ })).toHaveAttribute('href', '/products?category=edges-tape')
+  expect(menu.getByRole('link', { name: /^Doors/ })).toHaveAttribute('href', '/products?category=doors')
+})
+
+test('the homepage has a Shop by department row built from the main categories, with product counts', async () => {
+  api(siteHandler())
+  mount('/')
+  const row = within(await screen.findByRole('heading', { name: 'Shop by department' }).then((h) => h.closest('section')!))
+  expect(row.getByRole('link', { name: /Boards/ })).toHaveAttribute('href', '/products?category=boards')
+  expect(row.getByRole('link', { name: /Doors/ })).toHaveTextContent('1 product')
+  expect(row.getByRole('link', { name: /Boards/ })).toHaveTextContent('HDF · MDF')  // its subcategories are named
+  expect(row.getAllByRole('link')).toHaveLength(4)  // the three main categories plus 'View all products': subcategories are not tiles
 })

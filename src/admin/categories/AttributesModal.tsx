@@ -7,7 +7,7 @@ import { useFetch } from '../../lib/useFetch'
 
 const blankAttribute = (): AttributeDef => ({ name: '', filterable: true, customer_picks: true, options: [{ label: '', code: null, color: null }] })
 
-/** Edit the filters and choices (finish, colour, size, ...) of one division or one category. */
+/** Edit the extra (advanced) filters and choices, such as colour or material, of one category. Its subcategories inherit them. */
 export default function AttributesModal({ scope, title, note, onClose, onSaved }: { scope: string; title: string; note: string; onClose: () => void; onSaved: () => void }) {
   const loaded = useFetch(() => api.get<AttributeDef[]>('/admin/attributes', { scope }), [scope])
   const [edited, setEdited] = useState<AttributeDef[] | null>(null)
@@ -49,15 +49,15 @@ export default function AttributesModal({ scope, title, note, onClose, onSaved }
 
   return (
     <Modal title={title} onClose={onClose} wide>
-      <p className="mb-4 text-sm text-mute">{note}</p>
+      <p className="mb-4 text-sm text-mute">{note} Customers see the category tree first; these only appear when they open "More filters".</p>
       {loaded.error && <p className="err">{loaded.error}</p>}
       {!items ? <Spinner /> : (
         <div className="space-y-4">
           {items.map((a, i) => (
             <fieldset key={a.id ?? `new-${i}`} className="rounded-2xl bg-ice p-4">
               <div className="flex flex-wrap items-center gap-3">
-                <input aria-label="Name of the choice" placeholder="Name, for example Finish" className="input min-w-[12rem] flex-1 bg-white font-bold" value={a.name} onChange={(e) => patch(i, { name: e.target.value })} />
-                <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={a.filterable} onChange={(e) => patch(i, { filterable: e.target.checked })} />Show as a filter</label>
+                <input aria-label="Name of the choice" placeholder="Name, for example Colour" className="input min-w-[12rem] flex-1 bg-white font-bold" value={a.name} onChange={(e) => patch(i, { name: e.target.value })} />
+                <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={a.filterable} onChange={(e) => patch(i, { filterable: e.target.checked })} />Show under "More filters"</label>
                 <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={a.customer_picks} onChange={(e) => patch(i, { customer_picks: e.target.checked })} />Customer chooses when quoting</label>
                 <button type="button" className="text-sm font-bold text-red-800" onClick={() => change(items.filter((_, k) => k !== i))}>Remove</button>
               </div>
@@ -65,7 +65,7 @@ export default function AttributesModal({ scope, title, note, onClose, onSaved }
                 {a.options.map((o, j) => (
                   <li key={o.id ?? `new-${j}`} className="flex flex-wrap items-center gap-2 [content-visibility:auto] [contain-intrinsic-size:auto_3rem] sm:flex-nowrap">
                     <input aria-label={`${a.name || 'Choice'} option ${j + 1} code`} placeholder="Code (optional)" className="input w-32 shrink-0 bg-white" value={o.code ?? ''} onChange={(e) => patchOption(i, j, { code: e.target.value })} />
-                    <input aria-label={`${a.name || 'Choice'} option ${j + 1}`} placeholder="Option, for example Matte" className="input min-w-0 flex-1 bg-white" value={o.label} onChange={(e) => patchOption(i, j, { label: e.target.value })}
+                    <input aria-label={`${a.name || 'Choice'} option ${j + 1}`} placeholder="Option, for example Oak" className="input min-w-0 flex-1 bg-white" value={o.label} onChange={(e) => patchOption(i, j, { label: e.target.value })}
                       onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); patch(i, { options: [...a.options, { label: '', code: null, color: null }] }) } }} />
                     {o.color === null
                       ? <button type="button" className="btn-ghost btn-sm" onClick={() => patchOption(i, j, { color: '#c0c3c7' })}>+ Swatch</button>

@@ -1,6 +1,7 @@
 import { useFormContext } from 'react-hook-form'
 import type { Category } from '../../../api/types'
 import { Field } from '../../../components/ui'
+import { buildTree, flatten, pathLabel } from '../../../lib/categoryTree'
 import type { ProductFormValues } from './schema'
 
 export function BasicsSection({ categories }: { categories: Category[] }) {
@@ -12,7 +13,7 @@ export function BasicsSection({ categories }: { categories: Category[] }) {
         <div className="sm:col-span-2"><Field label="Product name *" htmlFor="name" error={errors.name?.message}><input id="name" className="input" {...register('name')} /></Field></div>
         <Field label="SKU *" htmlFor="sku" hint="Unique. Saved in capitals." error={errors.sku?.message}><input id="sku" className="input uppercase" {...register('sku')} /></Field>
         <Field label="Category *" htmlFor="cat" error={errors.category_id?.message}>
-          <select id="cat" className="input" {...register('category_id')}><option value="">Choose…</option>{categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
+          <select id="cat" className="input" {...register('category_id')}><option value="">Choose…</option>{flatten(buildTree(categories)).map((c) => <option key={c.id} value={c.id}>{pathLabel(categories, c.id)}</option>)}</select>
         </Field>
         <Field label="Brand (optional)" htmlFor="brand"><input id="brand" className="input" {...register('brand')} /></Field>
         <Field label="Short description" htmlFor="sd" hint="Shown on product cards." error={errors.short_description?.message}><input id="sd" className="input" {...register('short_description')} /></Field>
