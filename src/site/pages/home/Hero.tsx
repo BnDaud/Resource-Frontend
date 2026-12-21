@@ -14,7 +14,7 @@ export function Hero() {
     <section className="pb-4 pt-10 sm:pt-14">
       <Container className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-gold-deep shadow-card"><span className="h-2 w-2 rounded-full bg-gold" />Boards · Kitchen · Furniture accessories · Doors</span>
+          <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-gold-deep shadow-card"><span className="h-2 w-2 rounded-full bg-gold" />Boards · Edge band · Kitchen · Furniture accessories · Doors</span>
           <h1 className="mt-5 text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl xl:text-6xl">Everything for your kitchens and furniture, from boards to doors.</h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600">HDF, MDF and blockboard, edge band, kitchen appliances, kitchen and furniture accessories, and doors. Build one list and request a wholesale or retail quote. No account needed.</p>
           <div className="mt-8 flex flex-wrap gap-3">

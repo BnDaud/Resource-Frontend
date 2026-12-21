@@ -14,7 +14,7 @@ export function CategorySection({ categories }: { categories: Category[] }) {
     <section className="pt-14">
       <Container>
         <SectionHeading eyebrow="Departments" title="Shop by department" action={<Link to="/products" className="text-sm font-bold text-gold-deep">View all products →</Link>} />
-        <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
+        <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-6">
           {roots.map((c) => {
             const image = c.cover_image ?? FALLBACK[c.slug]
             const kids = c.children.filter((k) => k.product_count > 0)
